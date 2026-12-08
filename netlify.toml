@@ -1,0 +1,17 @@
+# Netlify – nur für Vorschauen von Pull Requests (Deploy Previews).
+# Die echte Website läuft weiter über GitHub Pages (.github/workflows/deploy.yaml, nur bei Push auf main).
+
+[build]
+  # $DEPLOY_PRIME_URL = Adresse der jeweiligen Vorschau, damit absolute Links (Canonical, Open Graph, Sitemap) dorthin zeigen
+  command = "hugo --gc --minify --baseURL \"$DEPLOY_PRIME_URL/\""
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.169.0"   # gleiche Version wie im GitHub-Pages-Workflow
+  NODE_VERSION = "22"        # Tailwind wird von Netlify automatisch per npm installiert (package-lock.json)
+
+# Vorschauen nicht in Suchmaschinen aufnehmen
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
