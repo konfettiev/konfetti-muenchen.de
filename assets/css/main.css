@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@source "hugo_stats.json";
+
+/* ---------- Schriften (lokal eingebunden, DSGVO-freundlich) ---------- */
+@font-face {
+  font-family: "Fredoka";
+  src: url("/fonts/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* ---------- Design-Tokens: Farben aus dem Konfetti-Logo ---------- */
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fff8ee;
+  --color-ink: #2b2440;
+  --color-ink-soft: #5b5470;
+
+  --color-red: #d2382e;      /* Logo-Rot */
+  --color-orange: #ec8a37;
+  --color-yellow: #f6cf1d;
+  --color-green: #48a033;
+  --color-olive: #94a02a;
+  --color-sky: #73a0ba;
+  --color-teal: #1f6b85;
+  --color-plum: #8c1d5e;
+  --color-lilac: #b9acdb;
+
+  /* Gruppenfarben – überall verwenden, wo Krippe, Kindergarten oder Hort gemeint sind.
+     Orange, Grün und Hellblau sind dafür reserviert. *-ink = dunklere Variante für Text. */
+  --color-krippe: #ec8a37;
+  --color-krippe-ink: #a84f0d; /* ≥ 4.5:1 auf Creme */
+  --color-kindergarten: #48a033;
+  --color-kindergarten-ink: #2f7a1f;
+  --color-hort: #73a0ba;
+  --color-hort-ink: #1f6b85;
+
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-ink; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  /* Tailwind v4 setzt bei Buttons keinen Hand-Cursor mehr – für Filter-Tabs, Menü, Dialog-Links usw. zurückholen */
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+  ::selection { background: var(--color-yellow); }
+  :focus-visible { outline: 3px solid var(--color-plum); outline-offset: 3px; border-radius: 6px; }
+  /* auf dunklem Grund (Fußzeile) ist Pflaume nicht sichtbar */
+  footer :focus-visible { outline-color: var(--color-yellow); }
+  /* Sprungziele (Skip-Link, Anker) sollen keinen Rahmen bekommen */
+  main:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-lg font-medium transition;
+}
+
+@layer components {
+  /* Einheitlicher Abstand oben/unten für alle Abschnitte */
+  .section-y { @apply py-20 md:py-24; }
+  .section-b { @apply pb-20 md:pb-24; }
+  /* Bild in Konfetti-Form: großer Kreis + kleine Satelliten-Kreise (SVG clipPath in baseof.html) */
+  .mask-konfetti   { clip-path: url(#clip-konfetti); }
+  .mask-konfetti-2 { clip-path: url(#clip-konfetti-2); }
+
+  /* Roter Button: steht erhöht (6px "Sockel") und wird beim Hover/Klick nach unten gedrückt */
+  .btn-primary { @apply btn bg-red text-white shadow-[0_6px_0_0_#9e2820] hover:translate-y-1 hover:shadow-[0_2px_0_0_#9e2820] active:translate-y-1.5 active:shadow-none; }
+  .btn-ghost   { @apply btn bg-white text-ink ring-2 ring-ink/10 hover:-translate-y-0.5 hover:ring-ink/25; }
+
+  .eyebrow { @apply block font-display text-sm font-semibold uppercase tracking-[0.18em]; }
+
+  /* Konfetti-Punkt */
+  .dot { @apply absolute rounded-full pointer-events-none; }
+
+  /* Fließtext auf Unterseiten (Tabellen, Listen, Überschriften) */
+  .prose-konfetti { @apply text-lg leading-relaxed text-ink-soft; }
+  .prose-konfetti > * + * { @apply mt-5; }
+  .prose-konfetti h2 { @apply mt-14 text-3xl font-semibold text-ink; }
+  .prose-konfetti h3 { @apply mt-10 text-xl font-semibold text-ink; }
+  .prose-konfetti h4 { @apply mt-8 text-base font-semibold text-ink; }
+  .prose-konfetti strong { @apply text-ink; }
+  .prose-konfetti a { @apply font-semibold text-red underline decoration-2 underline-offset-4 hover:text-plum; }
+  .prose-konfetti ul { @apply space-y-2 pl-0; }
+  .prose-konfetti ul > li { @apply relative pl-7; }
+  .prose-konfetti ul > li::before {
+    content: ""; @apply absolute left-0 top-[0.6em] size-3 rounded-full bg-ink/20;
+  }
+  .prose-konfetti ol { @apply list-decimal pl-6 space-y-1; }
+  .prose-konfetti .table-wrap { @apply w-full overflow-x-auto rounded-2xl bg-white ring-1 ring-ink/10; }
+  .prose-konfetti table { @apply w-full text-base; border-collapse: collapse; }
+  .prose-konfetti thead { @apply bg-yellow/30; }
+  .prose-konfetti th { @apply px-4 py-3 text-left font-display font-semibold text-ink whitespace-nowrap; }
+  .prose-konfetti td { @apply border-t border-ink/10 px-4 py-3; }
+  .prose-konfetti td:first-child { @apply font-semibold text-ink whitespace-nowrap; }
+  .prose-konfetti small, .prose-konfetti .note { @apply text-sm; }
+  .prose-konfetti hr { @apply my-12 border-0 h-3; background: radial-gradient(circle, var(--color-red) 4px, transparent 5px) 0 0 / 22px 12px repeat-x; }
+
+  /* ---------- Gruppenfarben ----------
+     EINZIGE Stelle, an der Gruppen und Farben verknüpft sind. Die Klasse g-<key>
+     setzt drei Variablen, die alle Kinder-Elemente nutzen können:
+       --g      kräftige Gruppenfarbe  → class="bg-(--g)"
+       --g-soft zarter Hintergrund     → class="bg-(--g-soft)"
+       --g-ink  dunkle Textfarbe       → class="text-(--g-ink)"
+     g-none = neutral (Pflaume) für alles, was zu keiner Gruppe gehört.
+     Kennzeichnung im Text: <span class="g g-krippe">Krippe</span> (Punkt),
+     zusätzlich "g-pill" für eine farbige Pille. */
+  .g-krippe       { --g: var(--color-krippe);       --g-ink: var(--color-krippe-ink);       --g-soft: color-mix(in srgb, var(--color-krippe) 6%, transparent); --g-page: color-mix(in srgb, var(--color-krippe) 6%, var(--color-cream)); }
+  .g-kindergarten { --g: var(--color-kindergarten); --g-ink: var(--color-kindergarten-ink); --g-soft: color-mix(in srgb, var(--color-kindergarten) 15%, transparent); --g-page: color-mix(in srgb, var(--color-kindergarten) 15%, var(--color-cream)); }
+  .g-hort         { --g: var(--color-hort);         --g-ink: var(--color-hort-ink);         --g-soft: color-mix(in srgb, var(--color-hort) 20%, transparent); --g-page: color-mix(in srgb, var(--color-hort) 20%, var(--color-cream)); }
+  .g-none         { --g: var(--color-plum);         --g-ink: var(--color-plum);             --g-soft: color-mix(in srgb, var(--color-plum) 10%, transparent); }
+
+  .g { @apply inline-flex items-center gap-2 whitespace-nowrap; }
+  .g::before { content: ""; background: var(--g); @apply size-2.5 shrink-0 rounded-full; }
+  .g-pill { background: var(--g-soft); @apply rounded-full px-3.5 py-1.5 text-sm font-semibold text-ink; }
+  .g-pill-sm { @apply px-3 py-0.5 text-sm; }
+
+  /* Textlink im Fließtext-Stil (außerhalb von .prose-konfetti) */
+  .link { @apply font-semibold text-red underline decoration-2 underline-offset-4 hover:text-plum; }
+
+  /* Filter-Chips im Team-Bereich (aria-pressed = ausgewählt) */
+  .filter-chip { @apply inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-ink ring-1 ring-ink/25 transition hover:bg-ink/5; }
+  .filter-chip[aria-pressed="true"] { @apply bg-ink/10; }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  /* Plus-Zeichen dreht sich zum × sobald aufgeklappt */
+  details .plus { @apply inline-block transition-transform; }
+  details[open] > summary .plus { transform: rotate(45deg); }
+}
+
+/* Team-Dialog (Mehr über …) */
+@layer components {
+  .team-dialog { @apply m-auto w-[min(100%-2rem,36rem)] max-h-[85dvh] overflow-y-auto rounded-[2rem] bg-white text-ink shadow-2xl; }
+  .team-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+  .team-dialog[open] { animation: dialog-in .2s ease-out; }
+  @keyframes dialog-in { from { opacity: 0; transform: translateY(1rem) scale(.98); } }
+  @media (prefers-reduced-motion: reduce) { .team-dialog[open] { animation: none; } }
+}
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Seitenfarbe: Creme, auf Gruppenseiten ein zarter Ton der Gruppenfarbe (body.page-tinted.g-…).
+   Der Header übernimmt sie halbtransparent. */
+:root { --page-bg: var(--color-cream); }
+body.page-tinted { --page-bg: var(--g-page); background: var(--page-bg); }
+.site-header { background: color-mix(in srgb, var(--page-bg) 90%, transparent); }

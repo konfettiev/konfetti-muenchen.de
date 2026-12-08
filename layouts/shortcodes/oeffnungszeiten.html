@@ -1,0 +1,11 @@
+{{- /* Tabelle der Öffnungszeiten aus data/groups.yaml. Verwendung im Markdown: {{< oeffnungszeiten >}} */ -}}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Gruppe</th><th scope="col">Zeiten</th></tr></thead>
+    <tbody>
+      {{- range (partial "fn/data.html" .).groups }}
+      <tr><td><a href="{{ .url }}" class="g g-{{ .key }}">{{ .name }}</a></td><td>{{ .hours }}</td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

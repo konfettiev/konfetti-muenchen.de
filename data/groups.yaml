@@ -1,0 +1,73 @@
+# Die drei Gruppen – EINZIGE Quelle für Alter, Gruppengröße, Zeiten und Ort.
+# Wird verwendet für: Karten auf der Startseite, Kontakt, Gruppen-Seiten (/krippe/ …),
+# Öffnungszeiten-Tabelle auf „Zeiten & Preise“, Fußzeile und Suchmaschinen-Daten (JSON-LD).
+#
+# key:     interner Name (bestimmt die Gruppenfarbe, siehe assets/css/main.css)
+# url:     Adresse der Gruppen-Seite (Text der Seite: content/<key>.md)
+# hours:   Öffnungszeiten als Text
+# hoursLines: dieselben Zeiten zeilenweise für die Gruppenkarten
+# more:    Text des Buttons auf der Gruppenkarte
+# opening: dieselben Zeiten maschinenlesbar für Suchmaschinen
+#          (days: Mo Di Mi Do Fr; ohne `opens` wird nur der Text verwendet)
+# from:    Beschriftung im „Weg durch den Konfetti“ (Konzept)
+# schema:  Typ für Suchmaschinen (schema.org)
+
+- key: krippe
+  name: Krippe
+  url: /krippe/
+  age: "1 – 3 Jahre"
+  from: "ab 1 Jahr"
+  size: "9 – 12 Kinder"
+  hours: "Mo – Fr 7:30 – 16:00"
+  hoursLines: ["Mo – Fr: 7:30 – 16:00"]
+  more: "Mehr zur Krippe"
+  opening:
+    - { days: [Mo, Di, Mi, Do, Fr], opens: "07:30", closes: "16:00" }
+  place: "Angertorstraße 1"
+  image: /img/krippe.jpg
+  imageAlt: "Kuschel- und Schlafecke der Krippe mit blauer Holzwand und Kissen"
+  schema: ChildCare
+  text: >-
+    Die Kleinsten wachsen in einer kleinen, geschützten Gruppe heran. Rituale,
+    erste Freundschaften, Singen, Spielen, Experimentieren und die ersten
+    Kunstwerke – und immer wieder Besuch von den Großen.
+
+- key: kindergarten
+  name: Kindergarten
+  url: /kindergarten/
+  age: "3 – 6 Jahre"
+  from: "ab 3 Jahren"
+  size: "ca. 12 Kinder"
+  hours: "Mo – Do 7:30 – 17:15, Fr bis 16:00"
+  hoursLines: ["Mo – Do: 7:30 – 17:15", "Freitag: bis 16:00"]
+  more: "Mehr zum Kindergarten"
+  opening:
+    - { days: [Mo, Di, Mi, Do], opens: "07:30", closes: "17:15" }
+    - { days: [Fr], opens: "07:30", closes: "16:00" }
+  place: "Angertorstraße 5"
+  image: /img/kindergarten.jpg
+  imageAlt: "Von Kindern gebastelte Papierfrösche hängen im Kindergarten von der Decke"
+  schema: Preschool
+  text: >-
+    Freispiel, Projekte aus den Fragen der Kinder, Ausflüge und viel Bewegung.
+    Im letzten Kindergartenjahr bereitet der „6er-Club“ gemeinsam mit dem Hort
+    auf die Schule vor.
+
+- key: hort
+  name: Hort
+  url: /hort/
+  age: "Grundschulkinder"
+  from: "ab Schulbeginn"
+  size: "bis Ende der 4. Klasse"
+  hours: "Mo – Do Schulschluss – 17:00, Fr bis 16:00"
+  hoursLines: ["Mo – Do: Schulschluss – 17:00", "Freitag: bis 16:00"]
+  more: "Mehr zum Hort"
+  opening: []   # Beginn = Schulschluss, daher keine feste Uhrzeit für Suchmaschinen
+  place: "Angertorstraße 5"
+  image: /img/hort.jpg
+  imageAlt: "Von Hortkindern gestaltetes Dschungel-Wandbild aus buntem Papier"
+  schema: ChildCare
+  text: >-
+    Gemeinsames Mittagessen, begleitete Hausaufgabenzeit, Projekte und
+    Kinderkonferenz – und viel freie Zeit für eigene Ideen. Die meisten
+    Hortkinder besuchen die Grundschule an der Klenzestraße.

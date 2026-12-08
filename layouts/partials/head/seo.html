@@ -1,0 +1,39 @@
+{{- /* Titel, Beschreibung, Canonical, Open Graph / Twitter.
+     Texte pro Seite im Front Matter: seoTitle, description, optional ogImage, noindex. */ -}}
+{{- $P := site.Params -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $title := printf "%s · %s" .Title site.Title -}}
+{{- if .IsHome }}{{ $title = printf "%s – %s" site.Title $P.tagline }}{{ end -}}
+{{- if $is404 }}{{ $title = printf "Seite nicht gefunden · %s" site.Title }}{{ end -}}
+{{- with .Params.seoTitle }}{{ $title = . }}{{ end -}}
+{{- $desc := .Description | default $P.description -}}
+{{- $img := (.Params.ogImage | default $P.ogImage) -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if or $is404 .Params.noindex }}
+<meta name="robots" content="noindex, follow">
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{{ $P.name }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+{{- if not $is404 }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+{{- with $img }}
+{{- $cfg := images.Config (printf "static%s" .) }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta property="og:image:width" content="{{ $cfg.Width }}">
+<meta property="og:image:height" content="{{ $cfg.Height }}">
+<meta property="og:image:alt" content="{{ $P.name }} – {{ $P.tagline }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- else }}
+<meta name="twitter:card" content="summary">
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="format-detection" content="telephone=no">

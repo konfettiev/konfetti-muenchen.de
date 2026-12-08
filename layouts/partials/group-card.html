@@ -1,0 +1,22 @@
+{{- /* Karte für eine Gruppe. Parameter: group (Eintrag aus data/groups.yaml) */ -}}
+{{- $g := .group -}}
+<article class="g-{{ $g.key }} flex flex-col gap-8 rounded-[2rem] bg-white p-8">
+  <div class="flex flex-1 flex-col justify-between gap-8">
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-3">
+        <h3 class="flex items-center gap-3 text-3xl font-semibold text-balance"><span class="size-4 shrink-0 rounded-full bg-(--g)" aria-hidden="true"></span>{{ $g.name }}</h3>
+        <p class="font-display font-medium text-(--g-ink)">{{ $g.age }} · {{ $g.size }}</p>
+      </div>
+      <p class="leading-relaxed text-ink-soft">{{ $g.text }}</p>
+    </div>
+    <dl>
+      <dt class="font-bold">Zeiten:</dt>
+      <dd>{{ range $i, $l := $g.hoursLines }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</dd>
+    </dl>
+  </div>
+  {{- with $g.url }}
+  <a href="{{ . }}" class="btn !py-3 !text-base bg-(--g) text-white hover:brightness-95">
+    {{ $g.more | default "Mehr erfahren" }}<span class="sr-only"> im Konfetti e.V.</span>
+  </a>
+  {{- end }}
+</article>

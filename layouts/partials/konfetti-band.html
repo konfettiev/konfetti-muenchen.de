@@ -1,0 +1,19 @@
+{{- /* Konfetti-Trenner über dem Footer: zufällig verteilte Kreise über die volle Breite.
+     Die Zufallswerte kommen aus einem Hash des Index – sie sind "zufällig",
+     bleiben aber bei jedem Build gleich (kein Springen zwischen Deployments).
+     Anzahl/Größen hier anpassen. Die Kreise werden nach unten hin dichter,
+     als würde das Konfetti auf den Footer rieseln. */ -}}
+{{- $count := 90 -}}
+{{- $colors := slice "bg-red" "bg-orange" "bg-yellow" "bg-green" "bg-sky" "bg-teal" "bg-plum" "bg-lilac" "bg-olive" -}}
+<div class="pointer-events-none relative h-40 max-h-64 w-full overflow-hidden md:h-64" aria-hidden="true">
+  {{- range $i := seq $count }}
+    {{- $x := mod (hash.FNV32a (printf "x-%d" $i)) 1000 -}}
+    {{- $r := div (float (mod (hash.FNV32a (printf "y-%d" $i)) 1000)) 1000 -}}
+    {{- $y := add 4 (mul 90 (math.Sqrt $r)) -}}
+    {{- $s := add 5 (mod (hash.FNV32a (printf "s-%d" $i)) 20) -}}
+    {{- $c := index $colors (mod (hash.FNV32a (printf "c-%d" $i)) (len $colors)) -}}
+    {{- $float := eq (mod $i 7) 0 -}}
+  <span class="absolute -translate-x-1/2 -translate-y-1/2 rounded-full {{ $c }}{{ if $float }} animate-float{{ end }}{{ if eq (mod $i 2) 0 }} max-sm:hidden{{ end }}"
+        style="left:{{ div (float $x) 10 }}%;top:{{ math.Round $y }}%;width:{{ $s }}px;height:{{ $s }}px;{{ if $float }}animation-delay:-{{ mod $i 5 }}s;{{ end }}"></span>
+  {{- end }}
+</div>

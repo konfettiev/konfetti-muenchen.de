@@ -1,0 +1,28 @@
+# Positionen (left/top in %), Größe (s in px), Farbe (Tailwind-Klasse), f = schwebt
+hero:
+  - { left: 3, top: 12, s: 18, c: bg-red,    f: true }
+  - { left: 12, top: 78, s: 12, c: bg-yellow }
+  - { left: 62, top: 4,  s: 10, c: bg-sky }
+  - { left: 52, top: 88, s: 16, c: bg-green,  f: true }
+  - { left: 92, top: 6,  s: 14, c: bg-orange }
+  - { left: 96, top: 52, s: 10, c: bg-plum }
+  - { left: 38, top: 60, s: 8,  c: bg-olive }
+  - { left: 88, top: 92, s: 20, c: bg-teal,   f: true }
+  - { left: 24, top: 4,  s: 8,  c: bg-lilac }
+feeling:
+  - { left: 4, top: 14, s: 22, c: bg-yellow, f: true }
+  - { left: 14, top: 70, s: 12, c: bg-white/80 }
+  - { left: 30, top: 20, s: 8,  c: bg-orange }
+  - { left: 82, top: 12, s: 16, c: bg-sky,    f: true }
+  - { left: 93, top: 45, s: 10, c: bg-yellow }
+  - { left: 88, top: 82, s: 24, c: bg-plum,   f: true }
+  - { left: 62, top: 90, s: 10, c: bg-green }
+  - { left: 48, top: 6,  s: 12, c: bg-lilac }
+  - { left: 6, top: 92, s: 14, c: bg-teal }
+page:
+  - { left: 4, top: 20, s: 16, c: bg-orange, f: true }
+  - { left: 18, top: 72, s: 10, c: bg-sky }
+  - { left: 70, top: 18, s: 10, c: bg-green }
+  - { left: 86, top: 60, s: 20, c: bg-yellow, f: true }
+  - { left: 94, top: 14, s: 12, c: bg-plum }
+  - { left: 54, top: 80, s: 8,  c: bg-red }

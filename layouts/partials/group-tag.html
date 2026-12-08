@@ -1,0 +1,5 @@
+{{- /* Gruppen-Kennzeichnung mit farbigem Punkt.
+     Parameter: key (krippe|kindergarten|hort), optional label (Standard: Name der Gruppe),
+     pill=true → farbige Pille, small=true → kleine Pille */ -}}
+{{- $g := partial "fn/group.html" .key -}}
+<span class="g g-{{ $g.key }}{{ if or .pill .small }} g-pill{{ end }}{{ if .small }} g-pill-sm{{ end }}">{{ .label | default $g.name }}</span>

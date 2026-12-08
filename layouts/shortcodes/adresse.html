@@ -1,0 +1,3 @@
+{{- /* Postadresse aus hugo.toml. Verwendung im Markdown: {{< adresse >}} */ -}}
+{{- $a := site.Params.address -}}
+<address class="not-italic">{{ site.Params.name }}<br>{{ $a.street }}<br>{{ $a.postalCode }} {{ $a.locality }}</address>

@@ -1,0 +1,13 @@
+{
+  "name": "konfetti-website",
+  "private": true,
+  "description": "Website des Konfetti e.V. – Hugo + Tailwind CSS",
+  "scripts": {
+    "dev": "hugo server",
+    "build": "hugo --gc --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

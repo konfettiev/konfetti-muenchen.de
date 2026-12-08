@@ -1,0 +1,58 @@
+{{- /* Seite einer Gruppe (/krippe/, /kindergarten/, /hort/).
+     Fakten (Alter, Größe, Zeiten, Ort, Bild) kommen aus data/groups.yaml,
+     der Text aus content/<gruppe>.md. Im Front Matter steht `group: <key>`. */ -}}
+{{ define "main" }}
+{{- $g := partial "fn/group.html" .Params.group -}}
+{{- /* Seitenhintergrund (und Header) in der Gruppenfarbe: <body class="g-… page-tinted"> in baseof.html */}}
+<div class="g-{{ $g.key }}">
+  <section class="relative isolate">
+    {{ partial "confetti.html" (dict "set" "page") }}
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 md:grid-cols-[1.2fr_1fr] md:pt-16">
+      <div>
+        {{ partial "breadcrumbs.html" . }}
+        <p>{{ partial "group-tag.html" (dict "key" $g.key "pill" true "label" (printf "%s · %s" $g.name $g.age)) }}</p>
+        <h1 class="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl text-balance">{{ .Title }}</h1>
+        {{ with .Params.lead }}<p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">{{ . }}</p>{{ end }}
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/#anmeldung" class="btn-primary">Platz anfragen</a>
+          <a href="/zeiten-und-preise/" class="btn-ghost">Zeiten &amp; Preise</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-sm">
+        {{ partial "img.html" (dict "src" $g.image "alt" $g.imageAlt "priority" true "class" "aspect-square w-full rounded-full object-cover ring-8 ring-white") }}
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="sr-only">{{ $g.name }} auf einen Blick</h2>
+    <dl class="grid gap-x-8 gap-y-5 rounded-[2rem] bg-white p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
+      <div><dt class="eyebrow text-(--g-ink)">Alter</dt><dd class="mt-1 font-display text-lg font-medium">{{ $g.age }}</dd></div>
+      <div><dt class="eyebrow text-(--g-ink)">Gruppe</dt><dd class="mt-1 font-display text-lg font-medium">{{ $g.size }}</dd></div>
+      <div><dt class="eyebrow text-(--g-ink)">Zeiten</dt><dd class="mt-1 font-display text-lg font-medium">{{ $g.hours }}</dd></div>
+      <div><dt class="eyebrow text-(--g-ink)">Ort</dt><dd class="mt-1 font-display text-lg font-medium">{{ partial "fn/address.html" (dict "street" $g.place) }}</dd></div>
+    </dl>
+
+    <article class="prose-konfetti mt-4 max-w-4xl">
+      {{ .Content }}
+    </article>
+
+    <aside class="mt-14 grid gap-6 rounded-[2rem] bg-white p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 class="text-2xl font-semibold text-balance">Interesse an einem Platz?</h2>
+        <p class="mt-2 leading-relaxed">So läuft die Anmeldung bei Konfetti – oder schreiben Sie uns einfach eine E-Mail an <a class="link" href="mailto:{{ site.Params.emailAnmeldung }}">{{ site.Params.emailAnmeldung }}</a>.</p>
+      </div>
+      <a href="/#anmeldung" class="btn-primary">Zur Anmeldung</a>
+    </aside>
+  </div>
+
+<section class="section-y mx-auto max-w-6xl px-4 sm:px-6" aria-labelledby="andere-gruppen">
+  <h2 id="andere-gruppen" class="text-3xl font-semibold sm:text-4xl text-balance">Die anderen Gruppen im Konfetti</h2>
+  <div class="mt-8 grid gap-6 md:grid-cols-2">
+    {{- range (partial "fn/data.html" .).groups }}{{ if ne .key $g.key }}
+    {{ partial "group-card.html" (dict "group" .) }}
+    {{- end }}{{ end }}
+  </div>
+</section>
+</div>
+{{ end }}

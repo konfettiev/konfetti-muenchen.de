@@ -1,0 +1,8 @@
+{{- /* Brotkrumen-Navigation für Unterseiten: Startseite › aktuelle Seite */ -}}
+<nav aria-label="Brotkrumen" class="mb-6 text-sm font-semibold text-ink-soft">
+  <ol class="flex flex-wrap items-center gap-2">
+    <li><a href="/" class="link">Startseite</a></li>
+    <li aria-hidden="true">›</li>
+    <li aria-current="page">{{ .Params.breadcrumb | default .Title }}</li>
+  </ol>
+</nav>

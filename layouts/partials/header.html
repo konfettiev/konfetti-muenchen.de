@@ -1,0 +1,40 @@
+{{- $P := site.Params -}}
+{{- $page := . -}}
+<header class="site-header sticky top-0 z-40 border-b border-ink/5 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="shrink-0"{{ if .IsHome }} aria-current="page"{{ end }}>
+      <img src="{{ $P.logo }}" alt="{{ $P.name }} – Startseite" width="668" height="116" class="h-9 w-auto mix-blend-multiply sm:h-11">
+    </a>
+
+    <nav class="hidden lg:block" aria-label="Hauptnavigation">
+      <ul class="flex items-center gap-1 font-display text-[1.05rem] font-medium">
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}"{{ if eq .URL $page.RelPermalink }} aria-current="page"{{ end }} class="rounded-full px-3 py-2 transition hover:bg-white hover:text-red aria-[current]:bg-white aria-[current]:text-red">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <a href="/#anmeldung" class="btn-primary hidden !px-5 !py-2 !text-base lg:inline-flex">Platz anfragen</a>
+
+    <button id="menu-toggle" type="button" class="relative grid size-11 place-items-center rounded-full bg-red text-white lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="in-aria-expanded:hidden" d="M4 7h16M4 12h16M4 17h16"/><path class="hidden in-aria-expanded:block" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="hidden h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-ink/5 bg-(--page-bg) px-4 pb-10 pt-4 lg:hidden" aria-label="Mobile Navigation">
+    <ul class="space-y-1 font-display text-2xl font-medium">
+      {{- range $i, $m := site.Menus.main }}
+      <li><a href="{{ $m.URL }}"{{ if eq $m.URL $page.RelPermalink }} aria-current="page"{{ end }} class="flex items-center gap-4 rounded-2xl px-3 py-3 hover:bg-white"><span class="size-4 rounded-full {{ (partial "fn/accent.html" $i).bg }}" aria-hidden="true"></span>{{ $m.Name }}</a></li>
+      {{- end }}
+    </ul>
+    <ul class="mt-6 flex flex-wrap gap-2 px-3">
+      {{- range (partial "fn/data.html" .).groups }}
+      <li><a href="{{ .url }}" class="g g-pill g-{{ .key }} !text-base">{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+    <div class="mt-8 px-3 text-ink-soft">
+      <p>{{ partial "fn/address.html" (dict) }}</p>
+      <a class="font-semibold text-red" href="mailto:{{ $P.email }}">{{ $P.email }}</a>
+    </div>
+  </nav>
+</header>

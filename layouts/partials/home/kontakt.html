@@ -1,0 +1,31 @@
+{{- $p := .Params.kontakt -}}
+{{- $P := site.Params -}}
+{{- $krippe := partial "fn/group.html" "krippe" -}}
+<section id="kontakt" class="section-y">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1fr_1.1fr] md:items-center lg:grid-cols-[32rem_1fr] lg:gap-16">
+    <div>
+      {{ partial "section-head.html" (dict "eyebrow" $p.eyebrow "title" $p.title "lead" $p.text) }}
+      <a href="mailto:{{ $P.email }}" class="btn-primary mt-8 break-all">{{ $P.email }}</a>
+    </div>
+    <div>
+      <div class="grid gap-8 text-base sm:grid-cols-2 lg:p-8">
+        <div>
+          <h3 class="text-xl font-semibold text-balance">{{ $p.address_title }}</h3>
+          <address class="mt-2 not-italic leading-relaxed text-ink-soft">
+            {{ $P.name }}<br>{{ $P.address.street }}<br>{{ $P.address.postalCode }} {{ $P.address.locality }}<br>
+            {{- if ne $krippe.place $P.address.street }}
+            <span class="g g-krippe mt-2 text-sm font-semibold text-ink">{{ $krippe.name }}: {{ $krippe.place }}</span>
+            {{- end }}
+          </address>
+          <a class="link mt-2 inline-block" href="https://www.openstreetmap.org/search?query={{ partial "fn/address.html" (dict) | urlquery }}" target="_blank" rel="noopener">{{ $p.map_label }}</a>
+          <p class="mt-2 text-sm font-semibold text-ink-soft">{{ $P.transit }}</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-balance">{{ $p.hours_title }}</h3>
+          {{ partial "opening-hours.html" . }}
+          {{ with $p.hours_link }}<a href="{{ .url }}" class="link mt-2 inline-block">{{ .label }}</a>{{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

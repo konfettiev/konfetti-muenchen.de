@@ -1,0 +1,48 @@
+{{- /* JavaScript der Website: mobiles Menü (auch mit Esc) und Team-Filter nach Gruppe. */ -}}
+<script>
+  (function () {
+    var btn = document.getElementById('menu-toggle');
+    var nav = document.getElementById('mobile-nav');
+    if (!btn || !nav) return;
+    function set(open) {
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      nav.classList.toggle('hidden', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+    }
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+    });
+  })();
+  (function () {
+    var bar = document.querySelector('[data-team-filter]');
+    var grid = document.querySelector('[data-team-grid]');
+    if (!bar || !grid) return;
+    bar.hidden = false; // Filter nur zeigen, wenn JavaScript läuft
+    var buttons = bar.querySelectorAll('[data-filter]');
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]'); if (!b) return;
+      var f = b.getAttribute('data-filter');
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      grid.querySelectorAll('[data-groups]').forEach(function (card) {
+        var show = f === 'all' || (' ' + card.getAttribute('data-groups') + ' ').indexOf(' ' + f + ' ') > -1;
+        card.hidden = !show;
+      });
+    });
+  })();
+  (function () {
+    // Team-Dialoge: öffnen über commandfor/command (Fallback für ältere Browser), schließen per Klick auf den Hintergrund
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('button[commandfor][command="show-modal"]'); if (!b) return;
+        var d = document.getElementById(b.getAttribute('commandfor'));
+        if (d && d.showModal) d.showModal();
+      });
+    }
+    document.querySelectorAll('dialog.team-dialog').forEach(function (d) {
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    });
+  })();
+</script>

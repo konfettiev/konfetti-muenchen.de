@@ -1,0 +1,36 @@
+{{- $P := site.Params -}}
+<footer class="bg-white text-ink">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 pb-24 pt-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    <div>
+      <a href="/" class="inline-block" aria-label="{{ $P.name }} – Startseite">
+        <img src="{{ $P.logo }}" alt="{{ $P.name }}" width="668" height="116" loading="lazy" class="h-10 w-auto">
+      </a>
+    </div>
+    <div>
+      <h2 class="eyebrow text-red">Kontakt</h2>
+      <address class="mt-3 not-italic leading-relaxed">
+        {{ $P.address.street }}<br>{{ $P.address.postalCode }} {{ $P.address.locality }}<br>
+        <a class="link" href="mailto:{{ $P.email }}">{{ $P.email }}</a>
+      </address>
+    </div>
+    <nav aria-labelledby="footer-gruppen">
+      <h2 id="footer-gruppen" class="eyebrow text-red">Gruppen</h2>
+      <ul class="mt-3 space-y-1.5">
+        {{- range (partial "fn/data.html" .).groups }}
+        <li><a class="g g-{{ .key }} font-semibold text-red underline-offset-4 hover:underline" href="{{ .url }}">{{ .name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-mehr">
+      <h2 id="footer-mehr" class="eyebrow text-red">Mehr</h2>
+      <ul class="mt-3 space-y-1.5">
+        {{- range site.Menus.footer }}
+        <li><a class="text-red underline-offset-4 hover:underline" href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 pb-6 text-sm sm:px-6">
+    <p>© {{ now.Year }} {{ $P.name }} · {{ $P.funding }}</p>
+  </div>
+</footer>
