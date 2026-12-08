@@ -1,0 +1,90 @@
+{{- /* Strukturierte Daten (schema.org) für Suchmaschinen.
+     Alles wird aus hugo.toml [params], data/groups.yaml und data/faq.yaml erzeugt –
+     hier müssen keine Inhalte gepflegt werden. */ -}}
+{{- $P := site.Params -}}
+{{- $data := partial "fn/data.html" . -}}
+{{- $home := "/" | absURL -}}
+{{- $orgID := printf "%s#organisation" $home -}}
+{{- $days := dict "Mo" "Monday" "Di" "Tuesday" "Mi" "Wednesday" "Do" "Thursday" "Fr" "Friday" "Sa" "Saturday" "So" "Sunday" -}}
+
+{{- /* Abteilungen = Gruppen; nebenbei die Gesamt-Öffnungszeit je Wochentag ermitteln */ -}}
+{{- $departments := slice -}}
+{{- $opens := dict -}}{{- $closes := dict -}}
+{{- range $data.groups -}}
+  {{- $specs := slice -}}
+  {{- range .opening -}}
+    {{- if and .opens .closes -}}
+      {{- $o := .opens -}}{{- $c := .closes -}}
+      {{- $dayNames := slice -}}
+      {{- range .days -}}
+        {{- $dayNames = $dayNames | append (index $days .) -}}
+        {{- if or (not (index $opens .)) (lt $o (index $opens .)) }}{{ $opens = merge $opens (dict . $o) }}{{ end -}}
+        {{- if or (not (index $closes .)) (gt $c (index $closes .)) }}{{ $closes = merge $closes (dict . $c) }}{{ end -}}
+      {{- end -}}
+      {{- $specs = $specs | append (dict "@type" "OpeningHoursSpecification" "dayOfWeek" $dayNames "opens" $o "closes" $c) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $dep := dict
+      "@type" (.schema | default "ChildCare")
+      "@id" (printf "%s#gruppe" (.url | absURL))
+      "name" (printf "%s – %s" $P.name .name)
+      "description" .text
+      "url" (.url | absURL)
+      "image" (.image | absURL)
+      "email" $P.email
+      "telephone" $P.phoneIntl
+      "address" (dict "@type" "PostalAddress" "streetAddress" .place "postalCode" $P.address.postalCode "addressLocality" $P.address.locality "addressRegion" $P.address.region "addressCountry" $P.address.country)
+      "parentOrganization" (dict "@id" $orgID) -}}
+  {{- with $specs }}{{ $dep = merge $dep (dict "openingHoursSpecification" .) }}{{ end -}}
+  {{- $departments = $departments | append $dep -}}
+{{- end -}}
+
+{{- $orgHours := slice -}}
+{{- range $short := slice "Mo" "Di" "Mi" "Do" "Fr" "Sa" "So" -}}
+  {{- with index $opens $short -}}
+    {{- $orgHours = $orgHours | append (dict "@type" "OpeningHoursSpecification" "dayOfWeek" (index $days $short) "opens" . "closes" (index $closes $short)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $org := dict
+    "@type" "ChildCare"
+    "@id" $orgID
+    "name" $P.name
+    "alternateName" (printf "Elterninitiative %s" $P.name)
+    "description" $P.description
+    "url" $home
+    "logo" ($P.logo | absURL)
+    "image" ($P.ogImage | absURL)
+    "email" $P.email
+    "telephone" $P.phoneIntl
+    "address" (dict "@type" "PostalAddress" "streetAddress" $P.address.street "postalCode" $P.address.postalCode "addressLocality" $P.address.locality "addressRegion" $P.address.region "addressCountry" $P.address.country)
+    "areaServed" $P.areaServed
+    "openingHoursSpecification" $orgHours
+    "hasMap" (printf "https://www.openstreetmap.org/search?query=%s" (partial "fn/address.html" (dict) | urlquery))
+    "department" $departments -}}
+{{- with $P.geo }}{{ $org = merge $org (dict "geo" (dict "@type" "GeoCoordinates" "latitude" .latitude "longitude" .longitude)) }}{{ end -}}
+
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" $P.name "inLanguage" "de-DE" "publisher" (dict "@id" $orgID) -}}
+{{- $page := dict "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" .Title "description" (.Description | default $P.description) "inLanguage" "de-DE" "isPartOf" (dict "@id" (printf "%s#website" $home)) "about" (dict "@id" $orgID) -}}
+{{- with .Params.group }}{{ $page = merge $page (dict "about" (dict "@id" (printf "%s#gruppe" $.Permalink))) }}{{ end -}}
+{{- if not .Lastmod.IsZero }}{{ $page = merge $page (dict "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end -}}
+
+{{- $graph := slice $org $site $page -}}
+
+{{- if not .IsHome -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" "Startseite" "item" $home)
+      (dict "@type" "ListItem" "position" 2 "name" (.Params.breadcrumb | default .Title) "item" .Permalink))) -}}
+{{- end -}}
+
+{{- if and .IsHome (in .Params.sections "faq") $data.faq -}}
+  {{- $qs := slice -}}
+  {{- range $data.faq -}}
+    {{- $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (trim (.a | markdownify | plainify | htmlUnescape) " \r\n\t"))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $home) "mainEntity" $qs) -}}
+{{- end -}}
+
+{{- if ne .Kind "404" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end }}

@@ -1,0 +1,6 @@
+{{- /* Liefert die Daten aus /data. Ab Hugo 0.156 heißt der Zugriff hugo.Data,
+     davor site.Data – so funktionieren alte und neue Hugo-Versionen ohne Warnung.
+     Verwendung: {{ $data := partial "fn/data.html" . }} … {{ $data.groups }} */ -}}
+{{- $d := dict -}}
+{{- if ge hugo.Version "0.156.0" }}{{ $d = hugo.Data }}{{ else }}{{ $d = site.Data }}{{ end -}}
+{{- return $d -}}

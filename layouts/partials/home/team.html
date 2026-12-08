@@ -1,0 +1,25 @@
+{{- $p := .Params.team -}}
+<section id="team" class="section-y bg-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    {{ partial "section-head.html" (dict "eyebrow" $p.eyebrow "title" $p.title "lead" $p.lead "class" "max-w-2xl") }}
+    {{- /* Filter nach Gruppe (siehe scripts.html). Ohne JavaScript werden einfach alle Karten gezeigt. */}}
+    <div class="mt-12 flex flex-wrap gap-4" role="group" aria-label="{{ $p.filter_label | default "Team nach Gruppe filtern" }}" data-team-filter hidden>
+      <button type="button" class="filter-chip g-none" data-filter="all" aria-pressed="true"><span class="size-2.5 rounded-full bg-ink" aria-hidden="true"></span>{{ $p.filter_all | default "Alle" }}</button>
+      {{- range (partial "fn/data.html" .).groups }}
+      <button type="button" class="filter-chip g-{{ .key }}" data-filter="{{ .key }}" aria-pressed="false"><span class="size-2.5 rounded-full bg-(--g)" aria-hidden="true"></span>{{ .name }}</button>
+      {{- end }}
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-team-grid>
+      {{- range (partial "fn/data.html" .).team }}
+      {{ partial "team-card.html" . }}
+      {{- end }}
+      {{- with $p.jobs }}
+      <article class="flex flex-col items-center justify-center gap-2 rounded-[2rem] border-2 border-dashed border-ink/15 p-6 text-center">
+        <h3 class="text-2xl font-semibold text-balance">{{ .title }}</h3>
+        <p class="text-ink-soft">{{ .text }}</p>
+        <a href="{{ .url }}" class="btn-ghost mt-3 !py-2 !text-base">{{ .label }}</a>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

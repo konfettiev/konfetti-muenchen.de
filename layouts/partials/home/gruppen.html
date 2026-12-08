@@ -1,0 +1,21 @@
+{{- $p := .Params.gruppen -}}
+<section id="gruppen" class="section-y">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    {{ partial "section-head.html" (dict "eyebrow" $p.eyebrow "title" $p.title "lead" $p.lead "class" "max-w-2xl") }}
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {{- range (partial "fn/data.html" .).groups }}
+      {{ partial "group-card.html" (dict "group" .) }}
+      {{- end }}
+    </div>
+    {{- with $p.together }}
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <span class="font-display font-medium" id="gemeinsam-label">{{ $p.together_label }}</span>
+      <ul class="contents" aria-labelledby="gemeinsam-label">
+        {{- range . }}
+        <li class="rounded-full bg-white px-4 py-1.5 text-sm font-semibold ring-1 ring-ink/10">{{ . }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>

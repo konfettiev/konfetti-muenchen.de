@@ -1,0 +1,7 @@
+{{- /* Bild aus /static mit automatisch ermittelter Breite/Höhe (verhindert Layout-Sprünge).
+     Parameter: src, alt, class; priority=true für das wichtigste Bild ganz oben
+     (wird sofort geladen), alle anderen Bilder werden erst beim Scrollen geladen. */ -}}
+{{- $cfg := images.Config (printf "static%s" .src) -}}
+<img src="{{ .src }}" alt="{{ .alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}"
+     {{- if .priority }} fetchpriority="high" decoding="async"{{ else }} loading="lazy" decoding="async"{{ end }}
+     {{- with .class }} class="{{ . }}"{{ end }}>

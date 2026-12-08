@@ -1,0 +1,17 @@
+{{- $p := .Params.eltern -}}
+<section id="eltern" class="section-y">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-16">
+    <div>
+      {{ partial "section-head.html" (dict "eyebrow" $p.eyebrow "title" $p.title "color" "plum") }}
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft">{{ $p.text }}</p>
+    </div>
+    <ul class="space-y-3 self-center">
+      {{- range $i, $pt := $p.points }}
+      <li class="flex items-center gap-4 rounded-full bg-white py-4 pl-5 pr-6 shadow-sm">
+        <span class="size-5 shrink-0 rounded-full {{ (partial "fn/accent.html" $i).bg }}" aria-hidden="true"></span>
+        <span>{{ $pt }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

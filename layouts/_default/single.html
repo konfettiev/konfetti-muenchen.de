@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<article class="section-b mx-auto max-w-6xl px-4 sm:px-6">
+  <div class="prose-konfetti{{ if not .Params.wide }} max-w-4xl{{ end }}">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

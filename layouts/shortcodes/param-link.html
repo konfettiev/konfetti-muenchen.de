@@ -1,0 +1,10 @@
+{{- /* E-Mail-Link oder Telefonnummer aus hugo.toml.
+     Verwendung: {{< param-link emailPersonal >}} oder {{< param-link phone >}} */ -}}
+{{- $k := .Get 0 -}}
+{{- $v := index site.Params $k -}}
+{{- if not $v }}{{ errorf "param-link: %q gibt es nicht in hugo.toml [params]" $k }}{{ end -}}
+{{- if eq $k "phone" -}}
+<a href="tel:{{ site.Params.phoneIntl }}">{{ $v }}</a>
+{{- else -}}
+<a href="mailto:{{ $v }}">{{ $v }}</a>
+{{- end -}}

@@ -1,0 +1,7 @@
+{{- /* Abschnitts-Kopf: kleine Überzeile (eyebrow, immer rot) + Überschrift + optionaler Einleitungstext.
+     Parameter: eyebrow, title, lead (Markdown erlaubt), class (z. B. max-w-2xl) */ -}}
+<div{{ with .class }} class="{{ . }}"{{ end }}>
+  {{ with .eyebrow }}<p class="eyebrow text-red">{{ . }}</p>{{ end }}
+  <h2 class="mt-3 text-4xl font-semibold sm:text-5xl text-balance">{{ .title }}</h2>
+  {{ with .lead }}<p class="mt-5 text-lg leading-relaxed text-ink-soft">{{ . | markdownify }}</p>{{ end }}
+</div>

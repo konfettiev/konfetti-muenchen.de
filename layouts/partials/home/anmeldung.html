@@ -1,0 +1,30 @@
+{{- $p := .Params.anmeldung -}}
+{{- /* Farben der Schritt-Nummern und der Info-Punkte (Reihenfolge wie im Design) */ -}}
+{{- $stepColors := slice "bg-red" "bg-orange" "bg-sky" "bg-green" -}}
+{{- $dotColors := slice "bg-red" "bg-sky" "bg-olive" "bg-lilac" -}}
+<section id="anmeldung" class="section-y">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    {{ partial "section-head.html" (dict "eyebrow" $p.eyebrow "title" $p.title "lead" $p.lead "class" "max-w-2xl") }}
+    <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {{- range $i, $s := $p.steps }}
+      <li class="relative rounded-[2rem] bg-white p-6 pt-8">
+        <span class="grid size-14 place-items-center rounded-full {{ index $stepColors (mod $i 4) }} font-display text-2xl font-semibold text-white" aria-hidden="true">{{ add $i 1 }}</span>
+        <h3 class="mt-5 text-2xl font-semibold text-balance">{{ $s.title }}</h3>
+        <p class="mt-2 leading-relaxed text-ink-soft">{{ $s.text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    <div class="mt-10 grid gap-8 rounded-[2rem] bg-white p-6 sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-12">
+      <h3 class="text-2xl font-semibold">{{ $p.facts_title | default "Infos zur Anmeldung" }}</h3>
+      <ul class="space-y-1 text-ink">
+        {{- range $i, $f := $p.facts }}
+        <li class="flex items-baseline gap-2"><span class="size-2.5 shrink-0 translate-y-[-1px] rounded-full {{ index $dotColors (mod $i 4) }}" aria-hidden="true"></span><span>{{ $f.text | markdownify }}</span></li>
+        {{- end }}
+      </ul>
+      <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
+        {{ with $p.form }}<a href="{{ .url }}" class="btn-primary">{{ .label }}</a>{{ end }}
+        <a href="mailto:{{ site.Params.emailAnmeldung }}" class="btn-ghost !text-base">{{ $p.mail_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>

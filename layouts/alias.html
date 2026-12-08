@@ -1,0 +1,29 @@
+{{- /* Weiterleitungsseite für alte Adressen (`aliases` im Front Matter).
+     GitHub Pages kann keine Server-Weiterleitungen – daher Meta-Refresh + JavaScript.
+     Alte Unterseiten, die heute ein Abschnitt der Startseite sind, springen direkt zum Abschnitt. */ -}}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Weiterleitung – Konfetti e.V.</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ .RelPermalink }}">
+  <script>
+    (function () {
+      var anchors = {
+        '/ueber-uns/ueber-uns/': '#konzept',
+        '/ueber-uns/team/': '#team',
+        '/ueber-uns/kontakt/': '#kontakt',
+        '/kinderbetreuung/kinderbetreuung/': '#gruppen',
+        '/anmeldung/': '#anmeldung'
+      };
+      var path = location.pathname.replace(/\/?$/, '/');
+      location.replace({{ .RelPermalink }} + (anchors[path] || ''));
+    })();
+  </script>
+</head>
+<body>
+  <p>Diese Seite ist umgezogen: <a href="{{ .RelPermalink }}">{{ .Permalink }}</a></p>
+</body>
+</html>

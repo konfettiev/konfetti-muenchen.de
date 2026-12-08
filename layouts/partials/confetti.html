@@ -1,0 +1,7 @@
+{{- /* Dekorative Konfetti-Punkte. Parameter: .set (Name aus data/confetti.yaml) */ -}}
+{{- $set := index (partial "fn/data.html" .).confetti .set -}}
+<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  {{- range $i, $d := $set }}
+  <span class="dot {{ $d.c }} {{ if $d.f }}animate-float{{ end }}" style="left:{{ $d.left }}%;top:{{ $d.top }}%;width:{{ $d.s }}px;height:{{ $d.s }}px;{{ if $d.f }}animation-delay:-{{ mul $i 0.9 }}s;{{ end }}"></span>
+  {{- end }}
+</div>

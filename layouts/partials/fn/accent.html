@@ -1,0 +1,9 @@
+{{- /* Akzentfarben für alles, was NICHT zu einer Gruppe gehört (Schritte, Aufzählungen, Menüpunkte).
+     Orange, Grün und Hellblau sind für die Gruppen reserviert und fehlen hier bewusst.
+     Verwendung: {{ $a := partial "fn/accent.html" $index }} → $a.bg, $a.on (Textfarbe auf dieser Fläche) */ -}}
+{{- $accents := slice
+    (dict "bg" "bg-red"    "on" "text-white")
+    (dict "bg" "bg-yellow" "on" "text-ink")
+    (dict "bg" "bg-plum"   "on" "text-white")
+    (dict "bg" "bg-lilac"  "on" "text-ink") -}}
+{{- return index $accents (mod (int .) (len $accents)) -}}

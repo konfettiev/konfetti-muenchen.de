@@ -1,0 +1,5 @@
+{{- /* Liefert die Adresse aus hugo.toml als Text.
+     Verwendung: {{ partial "fn/address.html" (dict) }}                → "Angertorstraße 5, 80469 München"
+                 {{ partial "fn/address.html" (dict "street" "…") }}   → andere Hausnummer, gleiche Stadt */ -}}
+{{- $a := site.Params.address -}}
+{{- return printf "%s, %s %s" (.street | default $a.street) $a.postalCode $a.locality -}}

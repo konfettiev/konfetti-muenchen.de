@@ -1,0 +1,6 @@
+{{- /* Öffnungszeiten aller Gruppen als Liste – Daten aus data/groups.yaml */ -}}
+<dl class="mt-2 space-y-2 text-ink-soft">
+  {{- range (partial "fn/data.html" .).groups }}
+  <div class="space-y-0.5"><dt class="g g-{{ .key }} text-sm font-semibold text-ink">{{ .name }}</dt><dd>{{ .hours }}</dd></div>
+  {{- end }}
+</dl>

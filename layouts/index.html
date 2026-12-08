@@ -1,0 +1,7 @@
+{{- /* Startseite: Die Abschnitte und ihre Reihenfolge stehen in content/_index.md unter `sections`.
+     Jeder Abschnitt ist eine eigene Datei in layouts/partials/home/. */ -}}
+{{ define "main" }}
+{{- range .Params.sections }}
+{{ partial (printf "home/%s.html" .) $ }}
+{{- end }}
+{{ end }}

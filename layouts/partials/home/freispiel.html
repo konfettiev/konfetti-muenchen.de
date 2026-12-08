@@ -1,0 +1,12 @@
+{{- $p := .Params.freispiel -}}
+<section id="freispiel" class="section-y">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[auto_1fr]">
+    <div class="order-last mx-auto w-full max-w-sm md:order-first md:w-[29rem] md:max-w-none">
+      {{ partial "img.html" (dict "src" $p.image "alt" $p.imageAlt "class" "aspect-square w-full rounded-full object-cover ring-8 ring-white") }}
+    </div>
+    <div>
+      {{ partial "section-head.html" (dict "eyebrow" $p.eyebrow "title" $p.title) }}
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">{{ $p.text | markdownify }}</div>
+    </div>
+  </div>
+</section>

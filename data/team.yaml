@@ -1,0 +1,166 @@
+# Team – Reihenfolge = Reihenfolge auf der Website.
+# photo: Pfad unter /static (leer lassen → Kreis mit Initiale in der Gruppenfarbe)
+# groups: Liste aus krippe, kindergarten, hort – bestimmt die Farben (leer → neutral)
+
+- name: Eva
+  role: "Erzieherin"  # Platzhalter – bitte ersetzen
+  since: "seit 2026"
+  photo: "/img/team/eva.jpg"
+  groups: [krippe]
+  favorite: "Alles, was man mit den Händen essen kann"
+  bio: |
+    Ich bin Sigi und seit September 2026 in der Krippe von Konfetti e. V. dabei. Mir ist es wichtig, jedes Kind so anzunehmen, wie es ist, ihm auf Augenhöhe zu begegnen und ihm das Gefühl zu geben, dass es bei mir genau richtig ist. Ich möchte die Kinder liebevoll begleiten, ihnen zuhören und sie dabei unterstützen, die Welt in ihrem eigenen Tempo zu entdecken.
+
+    Ich lache einfach gerne und liebe es, mit den Kindern Quatsch zu machen und gemeinsam Spaß zu haben. Denn für mich gehören Lachen, Vertrauen und Geborgenheit genauso zum Krippenalltag wie Spielen und Lernen.
+
+    Auch mit meinen Kolleginnen und Kollegen lache ich gerne. Gerade wenn es bei uns mal wieder etwas chaotischer zugeht, sind es oft die kleinen Dinge, die den Alltag besonders machen und über die wir gemeinsam lachen können.
+
+    Und wenn ich gerade nicht in der Krippe bin, bin ich natürlich auch gerne beim Essen dabei! Mein Lieblingsessen ist alles, was man mit den Händen essen kann. Und ich bin fest davon überzeugt, dass jeder Mensch einen extra Nachtisch-Magen hat!
+
+- name: Lea
+  role: "Erzieherin"
+  since: "seit 2025"
+  photo: /img/team/lea.jpg
+  groups: [krippe]
+  favorite: "Brotsalat"
+  bio: |
+    Hallo, ich bin Lea und bin Erzieherin in der Krippe. Seit 2025 bin ich im Konfetti und habe bereits meine Ausbildungszeit zur Erzieherin hier verbracht.
+
+    Das Konfetti ist für mich ein echter Wohlfühlort. Hier habe ich die Möglichkeit, durch den Alltag mit den Kleinsten so zu stolpern und zu gestalten, wie ich es mir vorstelle – achtsam, bedürfnisorientiert und in enger und vertrauensvoller Zusammenarbeit mit den Eltern.
+
+    Der Schwerpunkt meiner pädagogischen Arbeit liegt auf der bedürfnisorientierten Begleitung der Kinder, sowie der individuellen Unterstützung und Entwicklungsbegleitung und der engen und vertrauten Zusammenarbeit mit den Eltern.
+
+    Im Alltag der Kinder bin ich gerne ein liebevoller Begleiter im Spiel oder auch manchmal Künstlerin und Mitentdeckerin. Auch gehe ich gerne nach draußen an die frische Luft.
+
+    Was natürlich noch wichtig ist über mich zu wissen: Mein Lieblingsessen ist ein leckerer Brotsalat, manchmal reicht aber auch ganz einfach Spaghetti mit Tomatensoße.
+
+- name: Melina
+  role: "Kinderpflegerin"
+  since: "seit 2026"
+  photo: "/img/team/melina.jpg"
+  groups: [kindergarten]
+  favorite: "Ehrlich, bodenständig und deftig"  # Platzhalter – bitte ersetzen
+  bio: |
+    Hallo, ich bin Michaela, bin Erzieherin, die pädagogische Leitung und seit 2002 fester Teil des Konfetti-Teams.
+
+    In all den Jahren habe ich gelernt, dass Kinder die besten Fragen stellen und die ehrlichsten Antworten geben. In meiner Hortgruppe philosophieren wir gerne über Gott und die Welt, denn die besten Gespräche entstehen oft aus den einfachsten Fragen.
+
+    Durch meine Weiterbildung in Genderpädagogik achte ich auf Vielfalt in der Jungs- und Mädchenerziehung.
+
+    Als Wildkräuterpädagogin ziehe ich manchmal mit kleinen EntdeckerInnen durch die Natur – auf der Suche nach allem, was wächst und blüht und meistens auch schmeckt oder kleine Wehwehchen heilt. Oder ich bringe etwas von meinem Bauernhof aus dem Allgäu mit.
+
+    Ehrlich, bodenständig und deftig – genauso wie mein Lieblingsessen. Und was meine KollegInnen erstaunt: Ich esse Pfefferminzbruch – freiwillig und mit Überzeugung!
+
+- name: Michaela
+  role: "Pädagogische Leitung"
+  since: "seit 2002"
+  photo: "/img/team/michaela.jpg"
+  groups: [hort]
+  favorite: "Ehrlich, bodenständig und deftig"
+  bio: |
+    Hallo, ich bin Michaela, bin Erzieherin, die pädagogische Leitung und seit 2002 fester Teil des Konfetti-Teams.
+
+    In all den Jahren habe ich gelernt, dass Kinder die besten Fragen stellen und die ehrlichsten Antworten geben. In meiner Hortgruppe philosophieren wir gerne über Gott und die Welt, denn die besten Gespräche entstehen oft aus den einfachsten Fragen.
+
+    Durch meine Weiterbildung in Genderpädagogik achte ich auf Vielfalt in der Jungs- und Mädchenerziehung.
+
+    Als Wildkräuterpädagogin ziehe ich manchmal mit kleinen EntdeckerInnen durch die Natur – auf der Suche nach allem, was wächst und blüht und meistens auch schmeckt oder kleine Wehwehchen heilt. Oder ich bringe etwas von meinem Bauernhof aus dem Allgäu mit.
+
+    Ehrlich, bodenständig und deftig – genauso wie mein Lieblingsessen. Und was meine KollegInnen erstaunt: Ich esse Pfefferminzbruch – freiwillig und mit Überzeugung!
+
+- name: Pati
+  role: "Kinderpflegerin"
+  since: "seit 2023"
+  photo: "/img/team/pati.jpg"
+  groups: [krippe]
+  favorite: "Italienisch & Käse"
+  bio: |
+    Hallo, ich bin Pati! Seit 2023 bin ich im Konfetti-Team und arbeite als Kinderpflegerin in der Krippe. Mein Herz schlägt für Kreativität und Basteln – egal ob bunte Farben, Papier oder kleine Kunstwerke, hier entstehen Ideen zum Staunen! Ich mache derzeit außerdem eine Weiterbildung zur Erzieherin, um meine Kenntnisse und Ideen noch weiter auszubauen.
+
+    Ich liebe die familiäre Atmosphäre im Konfetti und begleite die Kinder gern beim Freispiel, wo kleine Abenteuer und große Fantasie aufeinandertreffen.
+
+    Außerhalb der Krippe genieße ich italienisches Essen und besonders Käse – ein bisschen Genuss gehört schließlich dazu!
+
+- name: Resi
+  role: "Auszubildende"
+  since: "seit 2025"
+  photo: "/img/team/resi.jpg"
+  groups: [krippe]
+  favorite: "Pasta"
+  bio: |
+    Hallo, mein Name ist Resi und ich bin seit September 2025 im Konfetti in der Krippe. Hier mache ich meine Ausbildung zur Erzieherin – also quasi auf dem besten Weg, Profi im Schuhe-Zubinden, Tränen-Trocknen und gleichzeitigem Lego-Bauen, Buch-Lesen und Chaos-Management zu werden.
+
+    Mir ist es besonders wichtig, dass die Kinder einfach sie selbst sein können: laut, leise, wild, verträumt oder alles gleichzeitig. Hauptsache, sie fühlen sich wohl und gehen jeden Tag mit einem Lächeln nach Hause. Dafür gebe ich wirklich mein Bestes: mit viel Geduld, einem offenen Ohr und manchmal auch einer Portion Humor.
+
+    Ein kleiner persönlicher Fun Fact: Mit Pasta kann man mir immer eine Freude machen.
+
+- name: Sigi
+  role: "Erzieherin"  # Platzhalter – bitte ersetzen
+  since: "seit 2026"
+  photo: "/img/team/eva.jpg"  # Platzhalter – bitte ersetzen
+  groups: [krippe]
+  favorite: "Alles, was man mit den Händen essen kann"
+  bio: |
+    Ich bin Sigi und seit September 2026 in der Krippe von Konfetti e. V. dabei. Mir ist es wichtig, jedes Kind so anzunehmen, wie es ist, ihm auf Augenhöhe zu begegnen und ihm das Gefühl zu geben, dass es bei mir genau richtig ist. Ich möchte die Kinder liebevoll begleiten, ihnen zuhören und sie dabei unterstützen, die Welt in ihrem eigenen Tempo zu entdecken.
+
+    Ich lache einfach gerne und liebe es, mit den Kindern Quatsch zu machen und gemeinsam Spaß zu haben. Denn für mich gehören Lachen, Vertrauen und Geborgenheit genauso zum Krippenalltag wie Spielen und Lernen.
+
+    Auch mit meinen Kolleginnen und Kollegen lache ich gerne. Gerade wenn es bei uns mal wieder etwas chaotischer zugeht, sind es oft die kleinen Dinge, die den Alltag besonders machen und über die wir gemeinsam lachen können.
+
+    Und wenn ich gerade nicht in der Krippe bin, bin ich natürlich auch gerne beim Essen dabei! Mein Lieblingsessen ist alles, was man mit den Händen essen kann. Und ich bin fest davon überzeugt, dass jeder Mensch einen extra Nachtisch-Magen hat!
+
+- name: Steffi
+  role: "Erzieherin"
+  since: "seit 2008"
+  photo: /img/team/steffi.jpg
+  groups: [kindergarten]
+  favorite: "Eis"  # Platzhalter – bitte ersetzen
+  bio: |
+    Hallo, ich bin Steffi und bin seit 2008 Teil der Konfetti-Familie. In meiner Zeit im Konfetti durfte ich viele Kinder auf ihrem Weg begleiten, was für mich immer wieder etwas ganz Besonderes ist.
+
+    Durch meine Zusatzqualifikationen in der Montessoripädagogik, als Gesundheitserzieherin nach Kneipp und in der Wildpflanzenpädagogik bringe ich vielfältige Impulse in den Alltag ein. Aktuell erweitere ich mein Wissen in einer Weiterbildung zur stellvertretenden Leitung.
+
+    Mir ist es wichtig, eine liebevolle und wertschätzende Atmosphäre zu schaffen, in der sich jedes Kind wohlfühlt und so sein kann, wie es ist. „Konfetti“ ist für mich ein familiärer, kunterbunter Ort, an dem wir gemeinsam wachsen, lachen und viele schöne Erinnerungen schaffen. Besonders am Herzen liegt mir eine vertrauensvolle Zusammenarbeit mit Team und Eltern.
+
+- name: Teresa
+  role: "Erzieherin"
+  since: "seit 2020"
+  photo: /img/team/teresa.jpg
+  groups: [kindergarten]
+  favorite: "Eis"
+  bio: |
+    Hallo, ich bin Teresa und seit 2020 im Konfetti. Angefangen habe ich in der Krippe, seit 2024 arbeite ich im Kindergarten. Besonders mag ich unser altersübergreifendes Konzept, weil ich die Kinder so lange begleiten und individuell unterstützen kann.
+
+    Im Alltag liebe ich es, mit den Kindern Projekte zu machen, Ausflüge zu unternehmen und auf ihre unterschiedlichen Bedürfnisse einzugehen. Seit April 2025 mache ich außerdem eine Weiterbildung zur Kunsttherapeutin.
+
+    Und ganz wichtig: Mein Lieblingsessen ist Eis!
+
+- name: Tim
+  role: "Kinderpfleger"
+  since: "seit 2024"
+  photo: "/img/team/tim.jpg"
+  groups: [hort, kindergarten]
+  favorite: "Lasagne"
+  bio: |
+    Hallo, ich bin Tim und bin seit Januar 2024 im Konfetti. Seit September 2025 bin ich als Kinderpfleger im Hort und Kindergarten.
+
+    Mir ist es wichtig, zu den Kindern eine vertrauensvolle und wertschätzende Beziehung zu haben, um einen gemeinsamen Raum zu schaffen, in dem jedes Kind sich individuell entwickeln kann.
+
+    Im Konfetti bin ich total gerne, da ich das altersübergreifende Konzept total bereichernd finde – für uns als Team als auch für die Eltern mit ihren Kindern. Die gemeinsamen Ausflüge wie Waldwoche oder Bauernhofwoche sind für uns Konfettis immer eine tolle Zeit, in der wir jede Menge Spaß haben und gemeinsame Erlebnisse schaffen.
+
+    Wenn es zum Mittag mal mein Lieblingsessen Lasagne gibt, nehme ich mir gerne auch mal 3 Portionen. Zur Nachspeise darf es für mich dann gerne Lakritz geben.
+
+- name: Vincent
+  role: "Kinderpfleger"  # Platzhalter – bitte ersetzen
+  since: "seit 2026"
+  photo: "/img/team/vincent.jpg"
+  groups: [hort, kindergarten]
+  favorite: "Alles, was man mit den Händen essen kann"
+  bio: |
+    Ich bin Sigi und seit September 2026 in der Krippe von Konfetti e. V. dabei. Mir ist es wichtig, jedes Kind so anzunehmen, wie es ist, ihm auf Augenhöhe zu begegnen und ihm das Gefühl zu geben, dass es bei mir genau richtig ist. Ich möchte die Kinder liebevoll begleiten, ihnen zuhören und sie dabei unterstützen, die Welt in ihrem eigenen Tempo zu entdecken.
+
+    Ich lache einfach gerne und liebe es, mit den Kindern Quatsch zu machen und gemeinsam Spaß zu haben. Denn für mich gehören Lachen, Vertrauen und Geborgenheit genauso zum Krippenalltag wie Spielen und Lernen.
+
+    Auch mit meinen Kolleginnen und Kollegen lache ich gerne. Gerade wenn es bei uns mal wieder etwas chaotischer zugeht, sind es oft die kleinen Dinge, die den Alltag besonders machen und über die wir gemeinsam lachen können.
+
+    Und wenn ich gerade nicht in der Krippe bin, bin ich natürlich auch gerne beim Essen dabei! Mein Lieblingsessen ist alles, was man mit den Händen essen kann. Und ich bin fest davon überzeugt, dass jeder Mensch einen extra Nachtisch-Magen hat!

@@ -1,0 +1,125 @@
+baseURL = "https://konfetti-muenchen.de/"
+defaultContentLanguage = "de"
+title = "Konfetti e.V."
+# Keine Blog-/Schlagwort-Seiten und kein RSS – die Website besteht nur aus Start- und Unterseiten.
+disableKinds = ["taxonomy", "term", "section", "rss"]
+enableRobotsTXT = true
+
+# ---------------------------------------------------------------------------
+# Stammdaten – EINZIGE Quelle für Name, Adresse, Telefon und E-Mail.
+# Werden in Kopf-/Fußzeile, Kontakt, Suchmaschinen-Daten (JSON-LD) usw. verwendet.
+# Gruppen-Daten (Alter, Zeiten, Ort) stehen in data/groups.yaml.
+# ---------------------------------------------------------------------------
+[params]
+  name = "Konfetti e.V."
+  # Standard-Beschreibung für Suchmaschinen (Seiten können eine eigene `description` setzen)
+  description = "Elterninitiative Konfetti e.V.: Krippe, Kindergarten und Hort im Münchner Glockenbachviertel – altersgemischt, familiär und nah am Sendlinger Tor."
+  # Wird im Seitentitel der Startseite und in der Fußzeile verwendet
+  tagline = "Krippe, Kindergarten & Hort in München"
+  about = "Elterninitiative mit Krippe, Kindergarten und Hort im Münchner Glockenbachviertel."
+  phone = "089 260 68 12"
+  phoneIntl = "+49892606812"
+  email = "info@konfetti-muenchen.de"
+  emailAnmeldung = "anmeldung@konfetti-muenchen.de"
+  emailPersonal = "personal@konfetti-muenchen.de"
+  transit = "U-Bahn Sendlinger Tor · Tram Müllerstraße"
+  funding = "Gefördert von der Landeshauptstadt München"
+  # Vorschaubild beim Teilen (WhatsApp, Signal, Facebook …), 1200 × 630 px
+  ogImage = "/img/og-konfetti.jpg"
+  logo = "/img/logo.png"
+  # Einzugsgebiet für Suchmaschinen
+  areaServed = ["München", "Glockenbachviertel", "Isarvorstadt", "Ludwigsvorstadt-Isarvorstadt", "Altstadt-Lehel"]
+
+  [params.address]
+    street = "Angertorstraße 5"
+    postalCode = "80469"
+    locality = "München"
+    region = "Bayern"
+    country = "DE"
+
+  # Optional: exakte Koordinaten des Eingangs (z. B. aus OpenStreetMap). Solange leer,
+  # werden keine Koordinaten an Suchmaschinen ausgegeben.
+  # [params.geo]
+  #   latitude = 48.0000
+  #   longitude = 11.0000
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.5
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.134.0"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    disableWatch = true
+    source = "hugo_stats.json"
+    target = "assets/notwatching/hugo_stats.json"
+
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = "assets/notwatching/hugo_stats\\.json"
+    target = "css"
+  [[build.cachebusters]]
+    source = "(postcss|tailwind)\\.config\\.js"
+    target = "css"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Navigation (Anker auf der Startseite + Unterseiten)
+[[menus.main]]
+  name = "Konzept"
+  url = "/#konzept"
+  weight = 1
+[[menus.main]]
+  name = "Gruppen"
+  url = "/#gruppen"
+  weight = 2
+[[menus.main]]
+  name = "Team"
+  url = "/#team"
+  weight = 3
+[[menus.main]]
+  name = "Zeiten & Preise"
+  url = "/zeiten-und-preise/"
+  weight = 4
+[[menus.main]]
+  name = "Anmeldung"
+  url = "/#anmeldung"
+  weight = 5
+[[menus.main]]
+  name = "Kontakt"
+  url = "/#kontakt"
+  weight = 6
+
+# Fußzeile, Spalte „Mehr“ (die Spalte „Gruppen“ entsteht automatisch aus data/groups.yaml)
+[[menus.footer]]
+  name = "Zeiten & Preise"
+  url = "/zeiten-und-preise/"
+  weight = 1
+[[menus.footer]]
+  name = "Häufige Fragen"
+  url = "/#fragen"
+  weight = 2
+[[menus.footer]]
+  name = "Offene Stellen"
+  url = "/offene-stellen/"
+  weight = 3
+[[menus.footer]]
+  name = "Konzeption (PDF)"
+  url = "/pdf/konzeption.pdf"
+  weight = 4
+[[menus.footer]]
+  name = "Impressum & Datenschutz"
+  url = "/impressum/"
+  weight = 5
+
+# Neuere Hugo-Versionen erlauben Tailwind nicht mehr automatisch.
+[security.exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']

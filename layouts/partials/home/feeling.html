@@ -1,0 +1,20 @@
+{{- $p := .Params.feeling -}}
+<section id="konfetti-feeling" class="px-3 sm:px-6">
+  <div class="relative isolate mx-auto max-w-[75rem] overflow-hidden rounded-[2rem] bg-ink px-6 py-20 text-center text-white sm:px-12 md:py-24">
+    {{- /* Konfetti-Textur (static/img/konfetti-texture.svg) mit 10 % Deckkraft */}}
+    <div class="absolute inset-0 -z-10 bg-[url(/img/konfetti-texture.svg)] bg-[length:30rem] opacity-10" aria-hidden="true"></div>
+    <p class="eyebrow text-white">{{ $p.eyebrow }}</p>
+    <h2 class="mx-auto mt-8 max-w-3xl text-4xl font-semibold text-white sm:text-5xl text-balance">
+      {{- range $i, $l := $p.title_lines }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end -}}
+    </h2>
+    <p class="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white">{{ $p.text }}</p>
+    {{- with $p.circles }}
+    {{- $styles := slice "bg-yellow text-ink" "bg-sky text-ink" "bg-red text-white" }}
+    <ul class="mt-12 flex items-center justify-center">
+      {{- range $i, $c := . }}
+      <li class="{{ if $i }}-ml-4 {{ end }}grid size-28 place-items-center rounded-full {{ index $styles (mod $i 3) }} font-display text-xl font-semibold sm:size-38 sm:text-3xl">{{ $c }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

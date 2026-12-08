@@ -1,0 +1,6 @@
+{{- /* Liefert eine Gruppe aus data/groups.yaml anhand ihres key ("krippe", "kindergarten", "hort").
+     Verwendung: {{ $g := partial "fn/group.html" "krippe" }} */ -}}
+{{- $found := dict -}}
+{{- range (partial "fn/data.html" .).groups }}{{ if eq .key $ }}{{ $found = . }}{{ end }}{{ end -}}
+{{- if not $found }}{{ errorf "Unbekannte Gruppe %q – erlaubt sind die keys aus data/groups.yaml" . }}{{ end -}}
+{{- return $found -}}
